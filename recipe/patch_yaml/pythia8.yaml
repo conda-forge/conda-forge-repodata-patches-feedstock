@@ -10,3 +10,72 @@ then:
   - replace_depends:
       old: pythia8
       new: pythia8 >=8.240,<8.300.0a0
+
+---
+# The pythia8 run_export allowed any later 8.3xx release, but these are not
+# ABI compatible and libpythia8.so has no versioned SONAME, so packages built
+# against one release can fail at runtime with another. Cap each dependency
+# at the release it was built against, as the run_export does from 8.318.
+# See conda-forge/pythia8-feedstock#76.
+if:
+  has_depends: pythia8 >=8.301,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.301,<8.400.0a0
+      new: pythia8 >=8.301,<8.302.0a0
+---
+if:
+  has_depends: pythia8 >=8.303,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.303,<8.400.0a0
+      new: pythia8 >=8.303,<8.304.0a0
+---
+if:
+  has_depends: pythia8 >=8.304,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.304,<8.400.0a0
+      new: pythia8 >=8.304,<8.305.0a0
+---
+if:
+  has_depends: pythia8 >=8.305,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.305,<8.400.0a0
+      new: pythia8 >=8.305,<8.306.0a0
+---
+if:
+  has_depends: pythia8 >=8.307,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.307,<8.400.0a0
+      new: pythia8 >=8.307,<8.308.0a0
+---
+if:
+  has_depends: pythia8 >=8.309,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.309,<8.400.0a0
+      new: pythia8 >=8.309,<8.310.0a0
+---
+if:
+  has_depends: pythia8 >=8.310,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.310,<8.400.0a0
+      new: pythia8 >=8.310,<8.311.0a0
+---
+if:
+  has_depends: pythia8 >=8.311,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.311,<8.400.0a0
+      new: pythia8 >=8.311,<8.312.0a0
+---
+if:
+  has_depends: pythia8 >=8.312,<8.400.0a0
+then:
+  - replace_depends:
+      old: pythia8 >=8.312,<8.400.0a0
+      new: pythia8 >=8.312,<8.313.0a0
