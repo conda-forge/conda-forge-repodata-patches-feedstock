@@ -1,0 +1,22 @@
+# viskores 1.2.0 adds MPI variants (`mpi_mpich_*`, `mpi_openmpi_*`, Unix only)
+# next to the nompi builds, which are renamed to `nompi_*`:
+# https://github.com/conda-forge/viskores-feedstock/pull/34
+# They are not ABI compatible with the nompi builds that vtk-base was built
+# against (installed headers depend on VISKORES_ENABLE_MPI, and the MPI builds
+# ship libviskoresdiympi instead of libviskoresdiympi_nompi). New vtk-base
+# builds get `viskores * nompi_*` from the viskores run_exports; restrict the
+# existing ones to the nompi builds as well.
+# Windows is not patched: viskores has no MPI builds there.
+if:
+  name: vtk-base
+  subdir_in:
+    - linux-64
+    - linux-aarch64
+    - osx-64
+    - osx-arm64
+  has_depends: viskores >=1.2.0,<1.3.0a0
+  timestamp_lt: 2026-11-29T16:14:42Z
+then:
+  - replace_depends:
+      old: viskores >=1.2.0,<1.3.0a0
+      new: viskores >=1.2.0,<1.3.0a0 nompi_*
