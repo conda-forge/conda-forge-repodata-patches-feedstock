@@ -1,0 +1,37 @@
+# Geant4Config.cmake refinds expat, zlib, and freetype with find_dependency,
+# which needs their headers and lib*.so files. Those are in expat, zlib, and
+# freetype, not in libexpat, libzlib, and libfreetype6 that these builds
+# depend on, so find_package(Geant4) fails in an environment without them.
+# Fixed in conda-forge/geant4-feedstock#117, #118, and #119 (11.4.3 build 1,
+# 11.3.2 build 8, and 10.7.4 build 4).
+if:
+  name: geant4
+  version: 11.4.3
+  build_number_in: [0]
+  build_in: ["qt_*", "noqt_*"]
+then:
+  - add_depends: [expat, zlib, freetype]
+---
+if:
+  name: geant4
+  version: 11.4.2
+  build_number_in: [1]
+  build_in: ["qt_*", "noqt_*"]
+then:
+  - add_depends: [expat, zlib, freetype]
+---
+if:
+  name: geant4
+  version: 11.3.2
+  build_number_in: [0, 1]
+  build_in: ["qt_*", "noqt_*"]
+then:
+  - add_depends: [expat, zlib, freetype]
+---
+if:
+  name: geant4
+  version: 10.7.4
+  build_number_in: [0, 1, 2, 3]
+  build_in: ["qt_*", "noqt_*"]
+then:
+  - add_depends: [expat, zlib, freetype]

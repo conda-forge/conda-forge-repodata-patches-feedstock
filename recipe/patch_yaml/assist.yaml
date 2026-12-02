@@ -1,0 +1,8 @@
+# assist 1.2 added a pin on rebound, but 1.1 does not have a pin
+# so we add a bound for older versions to keep the solver sane
+if:
+  name: assist
+  version_lt: "1.2.0a0"
+  has_depends: rebound?( *)
+then:
+  - add_depends: "rebound <5.0a0"
