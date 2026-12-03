@@ -1,0 +1,19 @@
+# paraview 6.2.0 builds 0 to 2 link libabseil directly, through protobuf's
+# headers, but libabseil was not in the recipe's host section, so these builds
+# do not depend on it. They only pin libprotobuf to a patch version, and
+# libprotobuf 7.35.1 was later rebuilt for abseil 20260817, so a solver can pair
+# them with an abseil that has a different ABI ("undefined symbol:
+# _ZN4absl12lts_2026052612log_internal10LogMessage5FlushEv" on import).
+# Pin the abseil each build was linked against (20260526, as the symbol above
+# suggests).
+# Fixed in the recipe by conda-forge/paraview-feedstock#346 (build 3) and
+# rebuilt for abseil 20260817 in #347 (build 4).
+# Requested in https://github.com/conda-forge/paraview-feedstock/issues/348
+if:
+  name: paraview
+  version: 6.2.0
+  build_number_in: [0, 1, 2]
+  not_has_depends: libabseil*
+  timestamp_lt: 2026-11-30T19:50:35Z
+then:
+  - add_depends: libabseil >=20260526.0,<20260527.0a0
