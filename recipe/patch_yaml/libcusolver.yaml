@@ -14,3 +14,35 @@ then:
   - replace_depends:
       old: libcusolver >=12.3.4.7,<13.0a0
       new: libcusolver >=12.3.2.15,<13.0a0
+---
+# The CUDA 13.5.0 builds were published with unpinned libcublas, libcusparse and libnvjitlink
+# dependencies by mistake (https://github.com/conda-forge/libcusolver-feedstock/pull/47).
+# Restore the pin_compatible pins, using the versions in the host environment of these builds.
+if:
+  name: libcusolver
+  version: 12.4.1.2
+  build_number: 0
+  timestamp_lt: 2026-12-08T13:26:24-08:00
+then:
+  - replace_depends:
+      old: libcublas
+      new: libcublas >=13.10.0.20,<13.11.0a0
+  - replace_depends:
+      old: libcusparse
+      new: libcusparse >=12.9.4.2,<12.10.0a0
+  - replace_depends:
+      old: libnvjitlink
+      new: libnvjitlink >=13.5.37,<14.0a0
+---
+if:
+  name: libcusolver-static
+  version: 12.4.1.2
+  build_number: 0
+  timestamp_lt: 2026-12-08T13:26:24-08:00
+then:
+  - replace_depends:
+      old: libcublas-static
+      new: libcublas-static >=13.10.0.20,<13.11.0a0
+  - replace_depends:
+      old: libcusparse-static
+      new: libcusparse-static >=12.9.4.2,<12.10.0a0
