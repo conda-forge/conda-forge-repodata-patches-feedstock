@@ -13,3 +13,27 @@ then:
   - loosen_depends:
       name: libnvjitlink
       max_pin: x
+---
+# The CUDA 13.5.0 builds were published with an unpinned libnvjitlink dependency by mistake,
+# and libcusparse-static lost its libnvjitlink-static dependency entirely
+# (https://github.com/conda-forge/libcusparse-feedstock/pull/41).
+# Restore the pin_compatible pins, using libnvjitlink 13.5.37 from the host environment of these builds.
+if:
+  name_in: [libcusparse, libcusparse-dev]
+  version: 12.9.4.2
+  build_number: 0
+  timestamp_lt: 2026-12-08T13:26:24-08:00
+then:
+  - replace_depends:
+      old: libnvjitlink
+      new: libnvjitlink >=13.5.37,<14.0a0
+---
+# libnvjitlink-static was not in the host environment, so use 13.5.37 from the same CUDA release.
+if:
+  name: libcusparse-static
+  version: 12.9.4.2
+  build_number: 0
+  not_has_depends: libnvjitlink-static?( *)
+  timestamp_lt: 2026-12-08T13:26:24-08:00
+then:
+  - add_depends: libnvjitlink-static >=13.5.37,<14.0a0
