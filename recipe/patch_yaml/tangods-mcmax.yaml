@@ -1,0 +1,13 @@
+# tangods-mcmax 1.1.0 and later need pytango 10.3, but declared pytango >=9.5.
+# pytango 9.5 lacks async_add_attribute; with 10.0 and 10.1 change events stop
+# after Init. Upstream fix:
+# <https://gitlab.com/tango-bartalesi/mc-max-tango-device-server/-/merge_requests/23>
+if:
+  name: tangods-mcmax
+  subdir_in: noarch
+  version_in: ["1.1.0", "1.1.1", "1.2.0"]
+  timestamp_le: 2026-12-09T14:32:11Z
+then:
+  - replace_depends:
+      old: pytango >=9.5
+      new: pytango >=10.3
