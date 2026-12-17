@@ -1,0 +1,12 @@
+# The libfreetype6 packages were built with a broken pinning expression for the
+# `freetype` run constraint (`freetype >=<own version>`). See
+# https://github.com/conda-forge/freetype-feedstock/pull/74#discussion_r4967510375
+# The constraint should be `freetype >=2.13.3` for every version.
+if:
+  name: libfreetype6
+  has_constrains: freetype >=*
+  timestamp_le: 2026-12-17T13:12:49-06:00
+then:
+  - replace_constrains:
+      old: freetype >=*
+      new: freetype >=2.13.3
