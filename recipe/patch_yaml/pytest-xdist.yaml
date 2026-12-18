@@ -1,0 +1,9 @@
+# pytest-xdist 3.9.0 requires pluggy >=1.2 for new-style hook wrappers.
+# https://github.com/conda-forge/pytest-xdist-feedstock/pull/61
+if:
+  artifact_in: pytest-xdist-3.9.0-pyhd8ed1ab_0.conda
+  subdir_in: noarch
+  timestamp_le: 1797022012138
+  not_has_depends: pluggy?( *)
+then:
+  - add_depends: pluggy >=1.2
