@@ -4,9 +4,9 @@
 # rejects that request. With fast_float 9 installed, find_package(VTK), also
 # through PCL, fails with "The link interface of target VTK::fast_float
 # contains: FastFloat::fast_float but the target was not found".
-# Bound fast_float to 8 for the existing builds. Builds with a bounded
-# fast_float do not match has_depends below.
-# Fixed in the recipe by conda-forge/vtk-feedstock#470.
+# Newer builds drop that version check and accept FastFloat 9
+# (conda-forge/vtk-feedstock#471); the existing builds keep it in their
+# installed CMake files, so bound fast_float to 8 for them only.
 # Requested in https://github.com/conda-forge/vtk-feedstock/issues/468
 if:
   name: vtk-base
