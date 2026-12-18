@@ -1,0 +1,11 @@
+# ReportLab 5.1.3 requires Pillow >=13 in its installed Python metadata.
+# https://github.com/conda-forge/reportlab-feedstock/pull/133
+if:
+  artifact_in: reportlab-5.1.3-pyh5ded981_0.conda
+  subdir_in: noarch
+  timestamp_le: 1796146187772
+  has_depends: pillow >=9
+then:
+  - replace_depends:
+      old: pillow >=9
+      new: pillow >=13.0.0
