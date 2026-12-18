@@ -1,0 +1,19 @@
+# vtk-base 9.7 builds depend on fast_float without a version, but VTK's
+# exported CMake config asks for FastFloat 8
+# (ThirdParty/fast_float/CMakeLists.txt), and FastFloat 9's config version file
+# rejects that request. With fast_float 9 installed, find_package(VTK), also
+# through PCL, fails with "The link interface of target VTK::fast_float
+# contains: FastFloat::fast_float but the target was not found".
+# Bound fast_float to 8 for the existing builds. Builds with a bounded
+# fast_float do not match has_depends below.
+# Fixed in the recipe by conda-forge/vtk-feedstock#470.
+# Requested in https://github.com/conda-forge/vtk-feedstock/issues/468
+if:
+  name: vtk-base
+  version: 9.7.*
+  has_depends: fast_float
+  timestamp_lt: 2026-12-18T23:39:58+08:00
+then:
+  - replace_depends:
+      old: fast_float
+      new: fast_float >=8,<9
