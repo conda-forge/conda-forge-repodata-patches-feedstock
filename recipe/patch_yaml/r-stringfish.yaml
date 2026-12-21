@@ -1,0 +1,24 @@
+# https://github.com/conda-forge/r-stringfish-feedstock/issues/35
+# This build needs the libtbb.so.2 symbols bundled with RcppParallel 5.1.9.
+if:
+  subdir_in: linux-64
+  artifact_in: r-stringfish-0.17.0-r44h3697838_0.conda
+  timestamp_le: 1752396162282
+  has_depends: r-rcppparallel
+then:
+  - replace_depends:
+      old: r-rcppparallel
+      new: r-rcppparallel ==5.1.9
+---
+# On Windows, 5.1.9 lacks tbbParallelFor and 6.2.x lacks the needed TBB exports.
+if:
+  subdir_in: win-64
+  artifact_in:
+    - r-stringfish-0.18.0-r44hd8a2815_0.conda
+    - r-stringfish-0.18.0-r45hd8a2815_0.conda
+  timestamp_le: 1769225207638
+  has_depends: r-rcppparallel
+then:
+  - replace_depends:
+      old: r-rcppparallel
+      new: r-rcppparallel >=5.1.11_1,<6.0a0
