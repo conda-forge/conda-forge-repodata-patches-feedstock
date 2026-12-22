@@ -121,3 +121,14 @@ then:
   - replace_depends:
       old: param >=1.12.0,<3
       new: param >=1.12.0,<2.0
+---
+# Panel 1.12.0 works with panel-material-ui 0.18 but its first build capped it at <0.18
+if:
+  name: panel
+  version: 1.12.0
+  timestamp_le: 2026-12-21T19:38:46.394Z
+  has_depends: panel-material-ui >=0.16.6,<0.18
+then:
+  - replace_depends:
+      old: panel-material-ui >=0.16.6,<0.18
+      new: panel-material-ui >=0.16.6,<0.19
