@@ -41,3 +41,16 @@ then:
   - replace_depends:
       old: conda-libmamba-solver >=24.11.0
       new: conda-libmamba-solver >=25.4.0
+---
+# conda 26.9.0 removed the plugin types from `conda.plugins`. These plugin versions
+# still use them there, so commands such as `conda info` fail with an AttributeError.
+# https://github.com/conda/conda/pull/16561
+if:
+  name: conda
+  version_ge: "26.9.0"
+  timestamp_le: 2026-12-23T02:02:26Z
+then:
+  - add_constrains:
+      - anaconda-anon-usage >=0.7.6
+      - conda-spawn >=0.2.0
+      - conda-which >0.2.2
