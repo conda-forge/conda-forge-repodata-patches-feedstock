@@ -1,0 +1,13 @@
+# Upstream has required sip >=6.7,<7 since PyQt-builder 1.14.0, but the recipe
+# listed sip without a version until 1.22.0.
+# See https://github.com/conda-forge/pyqt-builder-feedstock/issues/8
+# Fixed in https://github.com/conda-forge/pyqt-builder-feedstock/pull/32
+if:
+  name: pyqt-builder
+  version_ge: 1.14.0
+  version_lt: 1.22.0
+  timestamp_lt: 2026-12-23T18:08:33Z
+then:
+  - replace_depends:
+      old: sip
+      new: sip >=6.7,<7
